@@ -1,37 +1,12 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/</loc>
-    </url>
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/resume.html</loc>
-    </url>
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/certificate.html</loc>
-    </url>
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/internships.html</loc>
-    </url>
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/tools.html</loc>
-    </url>
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/about.html</loc>
-    </url>
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/contact.html</loc>
-    </url>
-
-    <url>
-        <loc>https://devleuva6.github.io/Student-Career-Hub/privacy.html</loc>
-    </url>
-
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/</loc></url>
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/resume.html</loc></url>
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/certificate.html</loc></url>
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/internships.html</loc></url>
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/tools.html</loc></url>
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/about.html</loc></url>
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/contact.html</loc></url>
+    <url><loc>https://devleuva6.github.io/Student-Career-Hub/privacy.html</loc></url>
 </urlset>
