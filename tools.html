@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Tools</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f7fb;color:#1f2937;line-height:1.55}
+header{background:#1e40af;color:white;padding:18px 6%}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+nav div{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:600}
+.hero{padding:50px 18px;text-align:center;color:white;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.hero h1{font-size:clamp(28px,5vw,42px);margin-bottom:10px}
+.container{max-width:1100px;margin:32px auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:white;padding:23px;border-radius:14px;box-shadow:0 4px 18px #0f172a12}
+h2,h3{color:#1d4ed8;margin-bottom:10px}
+p{margin:8px 0}
+input,select,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button,.btn{display:inline-block;padding:11px 16px;background:#2563eb;color:white;border:0;border-radius:8px;text-decoration:none;cursor:pointer;margin-top:8px}
+.result{margin-top:12px;color:#15803d;font-weight:bold;overflow-wrap:anywhere}
+.muted{color:#64748b;font-size:13px}
+footer{text-align:center;background:#111827;color:white;padding:22px;margin-top:40px}
+@media(max-width:600px){header{padding:15px}.hero{padding:40px 15px}}
+</style></head><body><header><nav><h2 style="color:white">Student Career Hub</h2><div>
+<a href="index.html">Home</a><a href="resume.html">Resume Builder</a>
+<a href="certificate.html">Certificates</a><a href="internships.html">Internships</a>
+<a href="tools.html">Student Tools</a></div></nav></header>
+<section class="hero"><h1>Student Tools 🛠️</h1><p>Simple free calculators for students.</p></section>
+<main class="container"><div class="grid">
+<section class="card"><h2>🎓 SGPA Calculator</h2><p class="muted">Enter marks out of 100 and subject credits.</p><div id="subjects"></div>
+<button onclick="addSubject()">+ Add Subject</button><button onclick="calculateSGPA()">Calculate SGPA</button><div class="result" id="sgpaResult"></div>
+<p class="muted">Illustrative grade-point scale only. Confirm your GTU scheme and credits. Cumulative CGPA requires multiple semesters.</p></section>
+<section class="card"><h2>📊 Percentage Calculator</h2><input id="obtained" type="number" min="0" placeholder="Marks obtained"><input id="total" type="number" min="1" placeholder="Total marks"><button onclick="percentage()">Calculate</button><div class="result" id="percentageResult"></div></section>
+<section class="card"><h2>🎂 Age Calculator</h2><label>Date of birth</label><input id="dob" type="date"><button onclick="age()">Calculate Age</button><div class="result" id="ageResult"></div></section>
+<section class="card"><h2>📏 Unit Converter</h2><input id="unitValue" type="number" placeholder="Enter value"><select id="unitType"><option value="km">Kilometres → Miles</option><option value="miles">Miles → Kilometres</option><option value="kg">Kilograms → Pounds</option><option value="pounds">Pounds → Kilograms</option><option value="cm">Centimetres → Inches</option><option value="inches">Inches → Centimetres</option></select><button onclick="convertUnit()">Convert</button><div class="result" id="unitResult"></div></section>
+</div></main><footer>© 2026 Student Career Hub</footer>
+<script>
+let count=0;
+function addSubject(){count++;let d=document.createElement('div');d.innerHTML='<strong>Subject '+count+'</strong><input class="marks" type="number" min="0" max="100" placeholder="Marks (0–100)"><input class="credits" type="number" min="0.5" step="0.5" placeholder="Credits">';document.getElementById('subjects').appendChild(d)}
+for(let i=0;i<5;i++)addSubject();
+function calculateSGPA(){let m=[...document.querySelectorAll('.marks')],c=[...document.querySelectorAll('.credits')],p=0,cr=0;for(let i=0;i<m.length;i++){if(m[i].value===''||c[i].value===''||+m[i].value<0||+m[i].value>100||+c[i].value<=0){document.getElementById('sgpaResult').textContent='Enter valid marks and credits for every subject.';return}let x=+m[i].value,g=x>=85?10:x>=75?9:x>=65?8:x>=55?7:x>=45?6:x>=40?5:x>=35?4:0;p+=g*(+c[i].value);cr+=(+c[i].value)}document.getElementById('sgpaResult').textContent='Total credits: '+cr+' | Estimated SGPA: '+(p/cr).toFixed(2)+'/10'}
+function percentage(){let a=document.getElementById('obtained').value,b=document.getElementById('total').value,r=document.getElementById('percentageResult');if(a===''||b===''||+a<0||+b<=0||+a>+b){r.textContent='Enter valid marks.';return}r.textContent='Percentage: '+(+a/+b*100).toFixed(2)+'%'}
+function age(){let v=document.getElementById('dob').value,r=document.getElementById('ageResult');if(!v){r.textContent='Select your date of birth.';return}let d=new Date(v+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);if(d>t){r.textContent='Date cannot be in the future.';return}let y=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth(),day=t.getDate()-d.getDate();if(day<0){m--;day+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(m<0){y--;m+=12}r.textContent=y+' years, '+m+' months, '+day+' days'}
+function convertUnit(){let raw=document.getElementById('unitValue').value,v=+raw,t=document.getElementById('unitType').value,r=document.getElementById('unitResult');if(raw===''||!Number.isFinite(v)){r.textContent='Enter a valid number.';return}let f={km:[.621371,'miles'],miles:[1.60934,'km'],kg:[2.20462,'pounds'],pounds:[.453592,'kg'],cm:[1/2.54,'inches'],inches:[2.54,'cm']};r.textContent='Result: '+(v*f[t][0]).toFixed(2)+' '+f[t][1]}
+</script></body></html>

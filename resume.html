@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume Builder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f7fb;color:#1f2937;line-height:1.55}
+header{background:#1e40af;color:white;padding:18px 6%}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+nav div{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:600}
+.hero{padding:50px 18px;text-align:center;color:white;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.hero h1{font-size:clamp(28px,5vw,42px);margin-bottom:10px}
+.container{max-width:1100px;margin:32px auto;padding:0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+.card{background:white;padding:23px;border-radius:14px;box-shadow:0 4px 18px #0f172a12}
+h2,h3{color:#1d4ed8;margin-bottom:10px}
+p{margin:8px 0}
+input,select,textarea{width:100%;padding:11px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button,.btn{display:inline-block;padding:11px 16px;background:#2563eb;color:white;border:0;border-radius:8px;text-decoration:none;cursor:pointer;margin-top:8px}
+.result{margin-top:12px;color:#15803d;font-weight:bold;overflow-wrap:anywhere}
+.muted{color:#64748b;font-size:13px}
+footer{text-align:center;background:#111827;color:white;padding:22px;margin-top:40px}
+@media(max-width:600px){header{padding:15px}.hero{padding:40px 15px}}
+</style></head><body><header><nav><h2 style="color:white">Student Career Hub</h2><div>
+<a href="index.html">Home</a><a href="resume.html">Resume Builder</a>
+<a href="certificate.html">Certificates</a><a href="internships.html">Internships</a>
+<a href="tools.html">Student Tools</a></div></nav></header>
+<section class="hero"><h1>Professional Resume Builder 📄</h1><p>Enter your details, preview your resume and save it as PDF.</p></section>
+<main class="container"><div class="grid">
+<section class="card"><h2>Your Details</h2>
+<label>Full name</label><input id="name" placeholder="Your full name">
+<label>Career title / branch</label><input id="title" placeholder="Computer Engineering Student">
+<label>Email</label><input id="email" type="email" placeholder="you@example.com">
+<label>Phone</label><input id="phone" placeholder="Phone number">
+<label>Location</label><input id="location" placeholder="City, State">
+<label>Career objective</label><textarea id="objective" rows="3"></textarea>
+<label>Education</label><textarea id="education" rows="3"></textarea>
+<label>Skills</label><textarea id="skills" rows="2" placeholder="Python, C++, HTML, CSS"></textarea>
+<label>Internship / experience</label><textarea id="experience" rows="3"></textarea>
+<label>Projects (optional)</label><textarea id="projects" rows="2"></textarea>
+<button onclick="updateResume()">Update Preview</button><button onclick="window.print()">Print / Save as PDF</button>
+<p class="muted">Choose “Save as PDF” in the print dialog.</p></section>
+<section class="card" id="preview"><h1 id="pName">Your Name</h1><p id="pTitle">Career Title</p><p id="pContact">Email • Phone • Location</p>
+<h3>Career Objective</h3><p id="pObjective"></p><h3>Education</h3><p id="pEducation"></p>
+<h3>Skills</h3><p id="pSkills"></p><h3>Internship / Experience</h3><p id="pExperience"></p><h3>Projects</h3><p id="pProjects"></p></section>
+</div></main><footer>© 2026 Student Career Hub</footer>
+<style>@media print{header,.hero,footer,.card:first-child{display:none!important}body{background:white}.container{margin:0}.card{box-shadow:none}}</style>
+<script>
+function val(id,fallback){return document.getElementById(id).value.trim()||fallback}
+function updateResume(){
+document.getElementById('pName').textContent=val('name','Your Name');
+document.getElementById('pTitle').textContent=val('title','Career Title');
+document.getElementById('pContact').textContent=[val('email','Email'),val('phone','Phone'),val('location','Location')].join(' • ');
+['objective','education','skills','experience','projects'].forEach(id=>document.getElementById('p'+id[0].toUpperCase()+id.slice(1)).textContent=val(id,'Not added'));
+}
+document.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',updateResume));updateResume();
+</script></body></html>

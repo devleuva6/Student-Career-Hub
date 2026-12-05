@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Finder | Student Career Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7ff;
+ color:#222;
+}
+header{
+ background:linear-gradient(120deg,#243b85,#7048c8);
+ color:white;
+ padding:28px 7%;
+}
+header h1{margin:0 0 10px}
+nav{margin-top:20px}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-right:18px;
+ font-weight:bold;
+}
+.container{max-width:1100px;margin:30px auto;padding:0 18px}
+.hero{
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ text-align:center;
+ box-shadow:0 3px 15px #ddd;
+}
+input,select{
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ width:100%;
+ margin:8px 0;
+}
+.filters{
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:10px;
+ margin-top:15px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:18px;
+ margin-top:25px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:13px;
+ box-shadow:0 3px 12px #ddd;
+}
+.card h3{color:#354caa;margin-top:0}
+.tag{
+ display:inline-block;
+ background:#e9eaff;
+ color:#354caa;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:12px;
+ margin:3px;
+}
+.btn{
+ display:inline-block;
+ background:#5546c8;
+ color:white;
+ padding:10px 15px;
+ border-radius:7px;
+ text-decoration:none;
+ margin-top:10px;
+}
+.btn:hover{background:#30258c}
+.section-title{margin-top:35px;color:#293d91}
+.note{
+ background:#fff7df;
+ padding:15px;
+ border-radius:10px;
+ margin-top:25px;
+}
+footer{
+ background:#202b55;
+ color:white;
+ text-align:center;
+ padding:20px;
+ margin-top:40px;
+}
+@media(max-width:650px){
+ .filters{grid-template-columns:1fr}
+ nav a{display:inline-block;margin:7px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>🎓 Internship Finder</h1>
+ <p>Discover internships, gain experience and build your career.</p>
+
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="resume.html">Resume Builder</a>
+  <a href="certificate.html">Certificates</a>
+  <a href="internships.html">Internships</a>
+  <a href="tools.html">Student Tools</a>
+ </nav>
+</header>
+
+<div class="container">
+
+ <section class="hero">
+  <h2>Find Your Perfect Internship 🚀</h2>
+  <p>Search by skill, category or internship type.</p>
+
+  <div class="filters">
+   <input id="search" placeholder="Search Python, AI, Web Development...">
+
+   <select id="category">
+    <option value="all">All Categories</option>
+    <option value="programming">Programming</option>
+    <option value="web">Web Development</option>
+    <option value="ai">AI / Machine Learning</option>
+    <option value="data">Data Science</option>
+    <option value="security">Cybersecurity</option>
+    <option value="cloud">Cloud Computing</option>
+    <option value="software">Software Development</option>
+    <option value="design">UI / UX Design</option>
+    <option value="marketing">Digital Marketing</option>
+    <option value="content">Content Writing</option>
+    <option value="business">Business / Management</option>
+    <option value="government">Government</option>
+    <option value="other">Other</option>
+   </select>
+
+   <select id="mode">
+    <option value="all">All Work Modes</option>
+    <option value="remote">Remote / Online</option>
+    <option value="onsite">On-site</option>
+    <option value="hybrid">Hybrid</option>
+   </select>
+  </div>
+ </section>
+
+ <h2 class="section-title">Explore Internship Categories</h2>
+
+ <div class="grid" id="internshipList">
+
+  <div class="card" data-category="programming" data-mode="all">
+   <h3>💻 C++ Programming Intern</h3>
+   <span class="tag">Programming</span>
+   <p>Practice C++, problem solving, algorithms and coding.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="programming" data-mode="all">
+   <h3>🐍 Python Developer Intern</h3>
+   <span class="tag">Python</span>
+   <p>Work with Python programming, automation and applications.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="web" data-mode="all">
+   <h3>🌐 Web Development Intern</h3>
+   <span class="tag">HTML CSS JavaScript</span>
+   <p>Learn frontend and backend website development.</p>
+   <a class="btn" href="https://internshala.com/internships/web-development-internship/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="software" data-mode="all">
+   <h3>⚙️ Software Development Intern</h3>
+   <span class="tag">Software</span>
+   <p>Build applications, test software and solve technical problems.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/search/?keywords=Software%20Developer%20Intern" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="ai" data-mode="all">
+   <h3>🤖 AI / Machine Learning Intern</h3>
+   <span class="tag">Artificial Intelligence</span>
+   <p>Explore machine learning, AI models and practical projects.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/search/?keywords=AI%20ML%20Intern" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="ai" data-mode="all">
+   <h3>✨ Generative AI Intern</h3>
+   <span class="tag">GenAI</span>
+   <p>Explore LLMs, prompt engineering and AI applications.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="data" data-mode="all">
+   <h3>📊 Data Science Intern</h3>
+   <span class="tag">Data Science</span>
+   <p>Learn data analysis, Python, statistics and visualization.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/search/?keywords=Data%20Science%20Intern" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="data" data-mode="all">
+   <h3>📈 Data Analyst Intern</h3>
+   <span class="tag">Analytics</span>
+   <p>Work with Excel, SQL, Python and dashboards.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="security" data-mode="all">
+   <h3>🔐 Cybersecurity Intern</h3>
+   <span class="tag">Security</span>
+   <p>Learn security fundamentals, networking and risk awareness.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/search/?keywords=Cybersecurity%20Intern" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="cloud" data-mode="all">
+   <h3>☁️ Cloud Computing Intern</h3>
+   <span class="tag">Cloud</span>
+   <p>Explore cloud services, deployment and infrastructure.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="design" data-mode="all">
+   <h3>🎨 UI / UX Design Intern</h3>
+   <span class="tag">Design</span>
+   <p>Learn interface design, wireframes and user experience.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="marketing" data-mode="all">
+   <h3>📱 Digital Marketing Intern</h3>
+   <span class="tag">Marketing</span>
+   <p>Learn SEO, social media and online marketing.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="content" data-mode="all">
+   <h3>✍️ Content Writing Intern</h3>
+   <span class="tag">Writing</span>
+   <p>Create blogs, articles and educational content.</p>
+   <a class="btn" href="https://internshala.com/internships/" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="business" data-mode="all">
+   <h3>📋 Business / Management Intern</h3>
+   <span class="tag">Management</span>
+   <p>Explore operations, business development and research.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/search/?keywords=Business%20Intern" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="other" data-mode="all">
+   <h3>📲 Android App Development Intern</h3>
+   <span class="tag">App Development</span>
+   <p>Explore Android applications and mobile development.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/search/?keywords=Android%20Developer%20Intern" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="other" data-mode="all">
+   <h3>🧪 Software Testing Intern</h3>
+   <span class="tag">Testing / QA</span>
+   <p>Learn software testing, debugging and quality assurance.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/search/?keywords=Software%20Testing%20Intern" target="_blank">Find Internships</a>
+  </div>
+
+  <div class="card" data-category="government" data-mode="all">
+   <h3>🏛️ Government Internships</h3>
+   <span class="tag">Government</span>
+   <p>Explore internships offered through government programmes.</p>
+   <a class="btn" href="https://internship.aicte-india.org/" target="_blank">Explore AICTE</a>
+  </div>
+
+  <div class="card" data-category="other" data-mode="all">
+   <h3>🔬 Research Intern</h3>
+   <span class="tag">Research</span>
+   <p>Explore technical research and academic projects.</p>
+   <a class="btn" href="https://www.niti.gov.in/internship" target="_blank">Explore NITI Aayog</a>
+  </div>
+
+ </div>
+
+ <p id="noResults" style="display:none;text-align:center">
+  No matching category found. Try another search.
+ </p>
+
+ <h2 class="section-title">Popular Internship Platforms</h2>
+
+ <div class="grid">
+
+  <div class="card">
+   <h3>AICTE National Internship Portal</h3>
+   <p>Government-supported internship opportunities.</p>
+   <a class="btn" href="https://internship.aicte-india.org/" target="_blank">Visit Portal</a>
+  </div>
+
+  <div class="card">
+   <h3>Internshala</h3>
+   <p>Explore internships across different skills and industries.</p>
+   <a class="btn" href="https://internshala.com/" target="_blank">Visit Website</a>
+  </div>
+
+  <div class="card">
+   <h3>LinkedIn Jobs</h3>
+   <p>Search company internships and connect with recruiters.</p>
+   <a class="btn" href="https://www.linkedin.com/jobs/" target="_blank">Visit Website</a>
+  </div>
+
+  <div class="card">
+   <h3>National Career Service</h3>
+   <p>Government employment and career services.</p>
+   <a class="btn" href="https://www.ncs.gov.in/" target="_blank">Visit Website</a>
+  </div>
+
+  <div class="card">
+   <h3>Indeed</h3>
+   <p>Search internships and entry-level opportunities.</p>
+   <a class="btn" href="https://in.indeed.com/" target="_blank">Visit Website</a>
+  </div>
+
+  <div class="card">
+   <h3>Naukri</h3>
+   <p>Explore internship and fresher opportunities.</p>
+   <a class="btn" href="https://www.naukri.com/" target="_blank">Visit Website</a>
+  </div>
+
+  <div class="card">
+   <h3>Wellfound</h3>
+   <p>Explore startup roles and opportunities.</p>
+   <a class="btn" href="https://wellfound.com/" target="_blank">Visit Website</a>
+  </div>
+
+  <div class="card">
+   <h3>Freshersworld</h3>
+   <p>Explore fresher jobs and internship listings.</p>
+   <a class="btn" href="https://www.freshersworld.com/" target="_blank">Visit Website</a>
+  </div>
+
+  <div class="card">
+   <h3>PM Internship Scheme</h3>
+   <p>Check the official portal for programme eligibility and openings.</p>
+   <a class="btn" href="https://pminternship.mca.gov.in/" target="_blank">Visit Portal</a>
+  </div>
+
+ </div>
+
+ <div class="note">
+  <strong>⚠️ Important:</strong>
+  These links help you search for opportunities; they do not guarantee a current vacancy.
+  Check eligibility, deadlines, stipend, work mode and certificate conditions before applying.
+  Never pay an unverified recruiter to secure an internship.
+ </div>
+
+</div>
+
+<footer>
+ <p>© 2026 Student Career Hub | Learn • Apply • Grow</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const mode = document.getElementById("mode");
+const cards = document.querySelectorAll("#internshipList .card");
+const noResults = document.getElementById("noResults");
+
+function filterInternships(){
+ let query = search.value.toLowerCase();
+ let selectedCategory = category.value;
+ let selectedMode = mode.value;
+ let visible = 0;
+
+ cards.forEach(card => {
+  let text = card.innerText.toLowerCase();
+  let cardCategory = card.dataset.category;
+  let cardMode = card.dataset.mode;
+
+  let matchesSearch = text.includes(query);
+  let matchesCategory =
+   selectedCategory === "all" ||
+   cardCategory === selectedCategory;
+  let matchesMode =
+   selectedMode === "all" ||
+   cardMode === "all" ||
+   cardMode === selectedMode;
+
+  if(matchesSearch && matchesCategory && matchesMode){
+   card.style.display = "block";
+   visible++;
+  }else{
+   card.style.display = "none";
+  }
+ });
+
+ noResults.style.display = visible === 0 ? "block" : "none";
+}
+
+search.addEventListener("input",filterInternships);
+category.addEventListener("change",filterInternships);
+mode.addEventListener("change",filterInternships);
+</script>
+
+</body>
+</html>
