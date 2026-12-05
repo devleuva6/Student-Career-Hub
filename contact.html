@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Student Career Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7ff;color:#222}
+header{background:linear-gradient(120deg,#243b85,#7048c8);color:white;padding:28px 7%}
+nav a{color:white;text-decoration:none;margin-right:18px;font-weight:bold}
+main{max-width:700px;margin:40px auto;padding:20px}
+.card{background:white;padding:30px;border-radius:15px;box-shadow:0 3px 12px #ddd}
+h2{color:#354caa}
+input,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{background:#5546c8;color:white;border:0;padding:13px 22px;border-radius:8px;cursor:pointer}
+button:hover{background:#30258c}
+footer{background:#202b55;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>📩 Contact Us</h1>
+<p>We would love to hear from you!</p>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="resume.html">Resume Builder</a>
+<a href="certificate.html">Certificates</a>
+<a href="internships.html">Internships</a>
+<a href="tools.html">Student Tools</a>
+</nav>
+</header>
+
+<main>
+<div class="card">
+<h2>Get in Touch</h2>
+<p>Have a question, suggestion or feedback? Send us a message.</p>
+
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<input type="text" id="subject" placeholder="Subject" required>
+<textarea id="message" rows="6" placeholder="Write your message..." required></textarea>
+<button type="submit">Send Message</button>
+</form>
+<p id="status"></p>
+</div>
+</main>
+
+<footer>
+<p>© 2026 Student Career Hub. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const recipient = "YOUR_EMAIL@example.com";
+ const name = document.getElementById("name").value;
+ const email = document.getElementById("email").value;
+ const subject = document.getElementById("subject").value;
+ const message = document.getElementById("message").value;
+
+ const body = "Name: " + name +
+ "\nEmail: " + email +
+ "\n\nMessage:\n" + message;
+
+ const url = "mailto:" + recipient +
+ "?subject=" + encodeURIComponent(subject) +
+ "&body=" + encodeURIComponent(body);
+
+ document.getElementById("status").textContent =
+ "Opening your email application...";
+
+ window.location.href = url;
+});
+</script>
+</body>
+</html>
